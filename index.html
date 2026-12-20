@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dog twerking</title>
+<meta name="description" content="An animated cartoon dog twerking on a disco dance floor. Change the tempo and the move, put on shades, and drop the beat.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='21' r='8' fill='%23e08a3c'/%3E%3Ccircle cx='6' cy='12' r='4' fill='%23e08a3c'/%3E%3Ccircle cx='12.5' cy='6' r='4' fill='%23e08a3c'/%3E%3Ccircle cx='19.5' cy='6' r='4' fill='%23e08a3c'/%3E%3Ccircle cx='26' cy='12' r='4' fill='%23e08a3c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Rubik:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --wall:light-dark(#ff5c8a,#4a0f2b);--wall2:light-dark(#ff6c95,#561236);
+  --ink:light-dark(#1d0a14,#ffe8f0);--sub:light-dark(#3d1426,#f4bfd2);
+  --f1:light-dark(#ffd23f,#d6a000);--f2:light-dark(#ffb21e,#a87400);--glow:#fff7c9;
+  --acc:#2346ff;--beam:#fff6c2;--yel:#ffd23f;
+  --fur:#e08a3c;--furD:#b5632a;--furL:#f8b872;--cream:#fff1dc;--dk:#2a1810;--tongue:#ff6b8a;
+  --panel:#1d0b15;--pink:#ffe8f0;
+  --bpm:104;--amp:14;--div:2;--base:0}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--panel);color:var(--pink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+
+header{background:var(--wall);color:var(--ink);padding:clamp(20px,3vw,36px) max(5vw,16px) 6px}
+h1{font:400 clamp(32px,6vw,52px)/1.05 Bungee,Impact,sans-serif;margin:0}
+header p{margin:.45em 0 0;color:var(--sub);max-width:60ch}
+
+svg.stage{display:block;width:100%;height:clamp(360px,62vh,640px);background:var(--wall)}
+
+/* floor */
+.a{fill:var(--f1)}.b{fill:var(--f2)}
+
+/* motion: only while .on is set */
+.rump{transform-origin:850px 440px}
+.torso{transform-origin:700px 420px}
+.tail{transform-origin:982px 352px}
+.head{transform-origin:665px 340px}
+.shadow{transform-origin:810px 546px}
+.beamL{transform-origin:420px 0}
+.beamR{transform-origin:1180px 0}
+.cone,.spk{transform-box:fill-box;transform-origin:center}
+
+.on .rump{animation:tw calc(60s / var(--bpm) / var(--div)) ease-in-out infinite}
+.on .torso{animation:tb calc(60s / var(--bpm) / var(--div)) ease-in-out infinite}
+.on .shadow{animation:sh calc(60s / var(--bpm) / var(--div)) ease-in-out infinite}
+.on .tail{animation:wag calc(30s / var(--bpm)) ease-in-out infinite}
+.on .head{animation:hb calc(60s / var(--bpm)) ease-in-out infinite}
+.on .cone{animation:pm calc(60s / var(--bpm)) ease-out infinite}
+.on .beamL{animation:sw calc(120s / var(--bpm)) ease-in-out infinite alternate}
+.on .beamR{animation:sw calc(120s / var(--bpm)) ease-in-out infinite alternate-reverse}
+.on .spk{animation:sp calc(120s / var(--bpm)) ease-in-out infinite;animation-delay:calc(var(--d) * -30s / var(--bpm))}
+.on .f{animation:fl calc(240s / var(--bpm)) linear infinite;animation-delay:calc(var(--d) * -60s / var(--bpm))}
+svg:not(.on) .rump{transform:translateY(calc(var(--base) * 1px))}
+
+@keyframes tw{0%,100%{transform:translate(0,calc(var(--base) * 1px)) rotate(0)}40%{transform:translate(3px,calc((var(--base) - var(--amp)) * 1px)) rotate(calc(var(--amp) * -.45deg))}}
+@keyframes tb{40%{transform:rotate(calc(var(--amp) * -.12deg))}}
+@keyframes sh{40%{transform:scaleX(.93)}}
+@keyframes wag{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(16deg)}}
+@keyframes hb{50%{transform:translateY(5px) rotate(-3deg)}}
+@keyframes pm{0%{transform:scale(1.14)}35%,100%{transform:scale(1)}}
+@keyframes sw{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+@keyframes sp{0%,100%{opacity:0;transform:scale(.3)}50%{opacity:1;transform:scale(1)}}
+@keyframes fl{0%,8%{fill:var(--glow)}35%,100%{fill:var(--f1)}}
+
+/* controls */
+.deck{display:flex;flex-wrap:wrap;align-items:center;gap:18px 32px;max-width:1240px;margin:0 auto;padding:clamp(20px,3vw,32px) max(5vw,16px) clamp(28px,4vw,44px)}
+.count{display:flex;align-items:baseline;gap:10px;margin-inline-end:auto}
+.count b{font:400 clamp(36px,5vw,48px)/1 Bungee,Impact,sans-serif;color:var(--yel);font-variant-numeric:tabular-nums}
+.row,.seg{display:flex;flex-wrap:wrap;gap:8px}
+button{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--pink);background:transparent;color:var(--pink);font:600 16px/1 Rubik,system-ui,sans-serif;cursor:pointer}
+button:hover{background:#ffffff14}
+button.pri{background:var(--yel);border-color:var(--yel);color:var(--panel)}
+.seg button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+#beat[aria-pressed=true]{background:var(--pink);color:var(--panel)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.field{display:grid;gap:2px}
+.field label{font-weight:600}
+input[type=range]{width:220px;max-width:100%;height:44px;margin:0;accent-color:var(--yel)}
+.chk{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:600;cursor:pointer}
+.chk input{width:22px;height:22px;margin:0;accent-color:var(--yel)}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Biscuit is twerking</h1>
+  <p>Pick a move, set the tempo, and press Drop the beat to hear the track.</p>
+</header>
+
+<svg class="stage on" id="stage" viewBox="0 0 1600 640" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A cartoon dog in sunglasses twerking on a disco dance floor between two speakers">
+  <defs>
+    <pattern id="st" width="90" height="10" patternUnits="userSpaceOnUse"><rect width="45" height="10" fill="var(--wall2)"/></pattern>
+    <pattern id="mir" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="#8f98ab"/><rect x="1" y="1" width="10" height="10" fill="#e7ebf2"/></pattern>
+    <path id="star" d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3Z"/>
+    <g id="spkr">
+      <ellipse cx="80" cy="222" rx="96" ry="10" fill="#000" opacity=".2"/>
+      <rect width="160" height="222" rx="10" fill="#2a1720"/>
+      <rect x="6" y="6" width="148" height="6" rx="3" fill="#4d3040"/>
+      <circle cx="80" cy="52" r="20" fill="#4a3040"/><circle cx="80" cy="52" r="9" fill="#120a0f"/>
+      <circle cx="80" cy="148" r="58" fill="#4a3040"/>
+      <g class="cone"><circle cx="80" cy="148" r="42" fill="#120a0f"/><circle cx="80" cy="148" r="15" fill="#4a3040"/></g>
+    </g>
+  </defs>
+
+  <!-- wall -->
+  <rect width="1600" height="640" fill="var(--wall)"/>
+  <rect width="1600" height="495" fill="url(#st)"/>
+
+  <!-- floor (tiles drawn by script) -->
+  <g id="floor"></g>
+  <rect y="488" width="1600" height="9" fill="#2a1810" opacity=".25"/>
+
+  <!-- disco ball -->
+  <line x1="800" y1="0" x2="800" y2="32" stroke="#2a1810" stroke-width="3"/>
+  <circle cx="800" cy="72" r="42" fill="url(#mir)"/>
+  <path d="M812 32 A42 42 0 0 1 812 112 A50 50 0 0 0 812 32Z" fill="#2a1810" opacity=".25"/>
+  <ellipse cx="785" cy="56" rx="13" ry="8" fill="#fff" opacity=".8"/>
+  <use href="#star" class="spk" x="735" y="58" fill="#fff" style="--d:0"/>
+  <use href="#star" class="spk" x="866" y="96" fill="#fff" style="--d:1"/>
+  <use href="#star" class="spk" x="760" y="128" fill="var(--yel)" style="--d:2"/>
+  <use href="#star" class="spk" x="856" y="34" fill="var(--yel)" style="--d:3"/>
+
+  <!-- speakers -->
+  <use href="#spkr" x="300" y="320"/>
+  <use href="#spkr" x="1140" y="320"/>
+
+  <!-- light -->
+  <ellipse cx="810" cy="545" rx="270" ry="36" fill="var(--beam)" opacity=".3"/>
+  <polygon class="beamL" points="405,0 435,0 900,545 690,545" fill="var(--beam)" opacity=".2"/>
+  <polygon class="beamR" points="1165,0 1195,0 930,545 720,545" fill="var(--beam)" opacity=".2"/>
+
+  <!-- the dog -->
+  <g id="dog">
+    <ellipse class="shadow" cx="810" cy="546" rx="195" ry="14" fill="#000" opacity=".2"/>
+
+    <!-- far legs -->
+    <rect x="710" y="420" width="24" height="122" rx="12" fill="var(--furD)"/>
+    <ellipse cx="720" cy="540" rx="20" ry="9" fill="var(--furD)"/>
+    <rect x="936" y="440" width="24" height="102" rx="12" fill="var(--furD)"/>
+    <ellipse cx="946" cy="540" rx="20" ry="9" fill="var(--furD)"/>
+
+    <!-- near back leg (thigh covers its top) -->
+    <rect x="898" y="440" width="26" height="102" rx="13" fill="var(--fur)"/>
+    <ellipse cx="908" cy="540" rx="22" ry="10" fill="var(--cream)"/>
+
+    <g class="torso">
+      <ellipse cx="805" cy="408" rx="130" ry="64" transform="rotate(-6 805 408)" fill="var(--fur)"/>
+      <path d="M712 446 Q800 494 902 448 Q808 478 712 446Z" fill="var(--furD)" opacity=".45"/>
+      <path d="M706 362 Q800 330 896 348" stroke="var(--furL)" stroke-width="8" stroke-linecap="round" fill="none"/>
+    </g>
+
+    <g class="rump">
+      <g class="tail">
+        <path d="M982 352 C1022 320 1024 270 1000 246" stroke="var(--fur)" stroke-width="22" stroke-linecap="round" fill="none"/>
+        <circle cx="1000" cy="246" r="12" fill="var(--cream)"/>
+      </g>
+      <ellipse cx="910" cy="432" rx="60" ry="62" fill="var(--fur)"/>
+      <circle cx="932" cy="390" r="66" fill="var(--fur)"/>
+      <path d="M884 338 Q930 316 976 340" stroke="var(--furL)" stroke-width="8" stroke-linecap="round" fill="none"/>
+      <path d="M960 414 Q988 466 944 494 Q974 452 960 414Z" fill="var(--furD)" opacity=".6"/>
+      <path d="M876 430 Q894 472 948 474" stroke="var(--furD)" stroke-width="4" stroke-linecap="round" fill="none" opacity=".55"/>
+    </g>
+
+    <!-- near front leg -->
+    <rect x="676" y="410" width="28" height="132" rx="14" fill="var(--fur)"/>
+    <ellipse cx="690" cy="540" rx="22" ry="10" fill="var(--cream)"/>
+
+    <!-- neck + collar -->
+    <ellipse cx="712" cy="372" rx="48" ry="64" transform="rotate(-18 712 372)" fill="var(--fur)"/>
+    <path d="M664 354 Q712 380 758 354" stroke="var(--acc)" stroke-width="14" stroke-linecap="round" fill="none"/>
+    <circle cx="710" cy="384" r="10" fill="var(--yel)" stroke="#2a1810" stroke-width="2"/>
+
+    <g class="head">
+      <path d="M618 248 Q578 268 590 334 Q612 326 630 290Z" fill="var(--furD)"/>
+      <path d="M712 248 Q752 268 740 334 Q718 326 700 290Z" fill="var(--furD)"/>
+      <circle cx="665" cy="290" r="58" fill="var(--fur)"/>
+      <path d="M622 262 Q638 240 668 234" stroke="var(--furL)" stroke-width="7" stroke-linecap="round" fill="none"/>
+      <ellipse cx="665" cy="296" rx="16" ry="40" fill="var(--cream)"/>
+      <ellipse cx="665" cy="322" rx="34" ry="24" fill="var(--cream)"/>
+      <circle cx="644" cy="284" r="7" fill="var(--dk)"/><circle cx="686" cy="284" r="7" fill="var(--dk)"/>
+      <circle cx="646" cy="281" r="2.2" fill="#fff"/><circle cx="688" cy="281" r="2.2" fill="#fff"/>
+      <ellipse cx="665" cy="310" rx="11" ry="8" fill="var(--dk)"/>
+      <path d="M648 324 Q665 338 682 324" stroke="var(--dk)" stroke-width="3" stroke-linecap="round" fill="none"/>
+      <path d="M658 330 Q656 354 666 356 Q676 354 672 330Z" fill="var(--tongue)"/>
+      <g id="shades">
+        <rect x="624" y="270" width="36" height="24" rx="8" fill="var(--dk)"/>
+        <rect x="670" y="270" width="36" height="24" rx="8" fill="var(--dk)"/>
+        <path d="M660 279 Q665 274 670 279" stroke="var(--dk)" stroke-width="4" fill="none"/>
+        <path d="M631 276 L641 276 M677 276 L687 276" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+      </g>
+    </g>
+  </g>
+</svg>
+
+<section class="deck" aria-label="Controls">
+  <div class="count"><b id="n">0</b><span>twerks so far</span></div>
+  <div class="row">
+    <button id="play" class="pri" type="button">Pause</button>
+    <button id="beat" type="button" aria-pressed="false">Drop the beat</button>
+  </div>
+  <div class="field">
+    <label for="bpm">Tempo <output id="bpmv" for="bpm">104</output> bpm</label>
+    <input id="bpm" type="range" min="70" max="160" step="1" value="104">
+  </div>
+  <div class="seg" role="group" aria-label="Move">
+    <button id="mv-bounce" type="button" data-m="bounce">Bounce</button>
+    <button id="mv-low" type="button" data-m="low">Drop low</button>
+    <button id="mv-turbo" type="button" data-m="turbo">Turbo</button>
+  </div>
+  <label class="chk" for="shades-on"><input id="shades-on" type="checkbox" checked> Shades</label>
+</section>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const stage = $('stage');
+  const MOVES = { bounce: { amp: 14, div: 2, base: 0 }, low: { amp: 24, div: 2, base: 16 }, turbo: { amp: 8, div: 4, base: 0 } };
+  const KEY = 'dog-twerk-settings';
+
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+  const st = Object.assign({ bpm: 104, move: 'bounce', shades: true }, saved);
+  if (!MOVES[st.move]) st.move = 'bounce';
+  st.bpm = Math.min(160, Math.max(70, +st.bpm || 104));
+
+  let playing = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let count = 0;
+
+  // perspective dance floor
+  const vx = 800, vy = 150, rows = [495, 522, 558, 608, 690], S = 170;
+  const fx = (c, y) => (vx + c * S * (y - vy) / (640 - vy)).toFixed(1);
+  const tiles = [];
+  for (let r = 0; r < rows.length - 1; r++) {
+    for (let c = -10; c < 10; c++) {
+      const y0 = rows[r], y1 = rows[r + 1];
+      const odd = ((c + r) % 2 + 2) % 2;
+      const flash = !odd && ((c * 7 + r * 3) % 3 + 3) % 3 === 0;
+      const pts = `${fx(c, y0)},${y0} ${fx(c + 1, y0)},${y0} ${fx(c + 1, y1)},${y1} ${fx(c, y1)},${y1}`;
+      tiles.push(`<polygon points="${pts}" class="${odd ? 'b' : 'a'}${flash ? ' f' : ''}" style="--d:${((c + r * 2) % 4 + 4) % 4}"/>`);
+    }
+  }
+  $('floor').innerHTML = tiles.join('');
+
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+
+  const restart = () => {
+    stage.classList.remove('on');
+    void stage.getBoundingClientRect();
+    stage.classList.toggle('on', playing);
+  };
+
+  const apply = () => {
+    const m = MOVES[st.move];
+    const s = document.documentElement.style;
+    s.setProperty('--bpm', st.bpm);
+    s.setProperty('--amp', m.amp);
+    s.setProperty('--div', m.div);
+    s.setProperty('--base', m.base);
+    $('bpm').value = st.bpm;
+    $('bpmv').textContent = st.bpm;
+    document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === st.move));
+    $('shades-on').checked = st.shades;
+    $('shades').style.display = st.shades ? '' : 'none';
+    $('play').textContent = playing ? 'Pause' : 'Twerk';
+    save();
+  };
+
+  // synthesized beat
+  let ac = null, noise = null, timer = null, next = 0, step = 0;
+
+  const kick = t => {
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.frequency.setValueAtTime(150, t);
+    o.frequency.exponentialRampToValueAtTime(42, t + 0.14);
+    g.gain.setValueAtTime(0.9, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.32);
+    o.connect(g).connect(ac.destination);
+    o.start(t); o.stop(t + 0.34);
+  };
+  const hiss = (t, type, freq, vol, len) => {
+    const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+    s.buffer = noise;
+    f.type = type; f.frequency.value = freq;
+    g.gain.setValueAtTime(vol, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + len);
+    s.connect(f).connect(g).connect(ac.destination);
+    s.start(t); s.stop(t + len + 0.02);
+  };
+  const snare = t => {
+    hiss(t, 'bandpass', 1800, 0.55, 0.16);
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.type = 'triangle'; o.frequency.value = 190;
+    g.gain.setValueAtTime(0.3, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.08);
+    o.connect(g).connect(ac.destination);
+    o.start(t); o.stop(t + 0.1);
+  };
+  const hat = (t, open) => hiss(t, 'highpass', 7000, open ? 0.12 : 0.07, open ? 0.12 : 0.04);
+
+  const KICKS = [0, 3, 4], SNARES = [2, 6];
+  const tick = () => {
+    const eighth = 60 / st.bpm / 2;
+    while (next < ac.currentTime + 0.12) {
+      if (KICKS.includes(step)) kick(next);
+      if (SNARES.includes(step)) snare(next);
+      hat(next, step % 2 === 1);
+      next += eighth;
+      step = (step + 1) % 8;
+    }
+  };
+
+  const startBeat = async () => {
+    if (!ac) {
+      ac = new (window.AudioContext || window.webkitAudioContext)();
+      noise = ac.createBuffer(1, ac.sampleRate * 0.3, ac.sampleRate);
+      const d = noise.getChannelData(0);
+      for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    }
+    await ac.resume();
+    step = 0;
+    next = ac.currentTime + 0.08;
+    timer = setInterval(tick, 25);
+    tick();
+    if (!playing) playing = true;
+    setTimeout(restart, 80);
+    apply();
+  };
+  const stopBeat = () => { clearInterval(timer); timer = null; };
+
+  // events
+  $('play').addEventListener('click', () => {
+    playing = !playing;
+    stage.classList.toggle('on', playing);
+    apply();
+  });
+
+  $('beat').addEventListener('click', async e => {
+    const b = e.currentTarget;
+    if (timer) {
+      stopBeat();
+      b.textContent = 'Drop the beat';
+      b.setAttribute('aria-pressed', 'false');
+      return;
+    }
+    try {
+      await startBeat();
+      b.textContent = 'Stop the beat';
+      b.setAttribute('aria-pressed', 'true');
+    } catch (err) {
+      b.textContent = 'No sound here';
+    }
+  });
+
+  $('bpm').addEventListener('input', e => { st.bpm = +e.target.value; apply(); });
+  $('bpm').addEventListener('change', restart);
+
+  document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => {
+    st.move = b.dataset.m;
+    apply();
+    restart();
+  }));
+
+  $('shades-on').addEventListener('change', e => { st.shades = e.target.checked; apply(); });
+
+  stage.querySelector('.rump').addEventListener('animationiteration', () => {
+    $('n').textContent = (++count).toLocaleString();
+  });
+
+  apply();
+  restart();
+}
+</script>
+</body>
+</html>
